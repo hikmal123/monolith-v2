@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block title %}All Cars - CAR DATA CRUDS{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1 class="page-title" style="margin-bottom: 0;">Vehicle Inventory</h1>
+    <a href="/createcar" class="btn btn-primary">+ Add New Car</a>
+</div>
+
+<div class="card">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for car in rows %}
+                <tr>
+                    <td>{{ car.id }}</td>
+                    <td style="font-weight: 500;">{{ car.carname }}</td>
+                    <td>{{ car.carbrand }}</td>
+                    <td><span style="background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary); padding: 0.25rem 0.5rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600;">{{ car.carmodel }}</span></td>
+                    <td>${{ car.carprice }}</td>
+                    <td class="actions">
+                        <a href="/updatecar/{{ car.id }}" class="btn btn-outline">Edit</a>
+                        <form action="/deletecar/{{ car.id }}" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this car?');">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">
+                        <div class="empty-state">
+                            <h3>No cars found</h3>
+                            <p>Get started by adding your first vehicle to the inventory.</p>
+                            <br>
+                            <a href="/createcar" class="btn btn-primary">Add Car</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

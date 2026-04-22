@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}Add New Car - CAR DATA CRUDS{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <h1 class="page-title" style="text-align: center;">Add New Car</h1>
+    
+    <div class="card">
+        <form action="/createcarsave" method="POST">
+            <div class="form-group">
+                <label for="carName">Car Name (ID / Alias)</label>
+                <input type="text" id="carName" name="carName" required placeholder="e.g. civic_2023">
+            </div>
+            
+            <div class="form-group">
+                <label for="carBrand">Brand / Make</label>
+                <input type="text" id="carBrand" name="carBrand" required placeholder="e.g. Honda">
+            </div>
+            
+            <div class="form-group">
+                <label for="carModel">Model</label>
+                <input type="text" id="carModel" name="carModel" required placeholder="e.g. Civic Type R">
+            </div>
+            
+            <div class="form-group">
+                <label for="carPrice">Price</label>
+                <input type="number" id="carPrice" name="carPrice" required placeholder="e.g. 45000">
+            </div>
+            
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button type="submit" class="btn btn-primary" style="flex: 1;">Save Data</button>
+                <a href="/" class="btn btn-outline" style="flex: 1; text-align: center;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

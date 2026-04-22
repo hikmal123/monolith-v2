@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+
+{% block title %}Search Cars - CAR DATA CRUDS{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Search Vehicle</h1>
+
+<div class="card" style="margin-bottom: 2rem;">
+    <form action="/searchcar" method="GET" class="search-container" style="margin-bottom: 0;">
+        <input type="text" name="q" placeholder="Search by name, brand, or model..." value="{{ query }}" autofocus>
+        <button type="submit" class="btn btn-primary">Search</button>
+        {% if searched and query %}
+        <a href="/searchcar" class="btn btn-outline">Clear</a>
+        {% endif %}
+    </form>
+</div>
+
+{% if searched %}
+<div class="card">
+    <h3 style="margin-bottom: 1.5rem;">Search Results for "{{ query }}"</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Brand</th>
+                    <th>Model</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for car in rows %}
+                <tr>
+                    <td>{{ car.id }}</td>
+                    <td style="font-weight: 500;">{{ car.carname }}</td>
+                    <td>{{ car.carbrand }}</td>
+                    <td><span style="background: color-mix(in srgb, var(--primary) 15%, transparent); color: var(--primary); padding: 0.25rem 0.5rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600;">{{ car.carmodel }}</span></td>
+                    <td>${{ car.carprice }}</td>
+                    <td class="actions">
+                        <a href="/updatecar/{{ car.id }}" class="btn btn-outline">Edit</a>
+                        <form action="/deletecar/{{ car.id }}" method="POST" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this car?');">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">
+                        <div class="empty-state">
+                            <h3 style="color: var(--text-muted);">No matching cars found</h3>
+                            <p>Try using different keywords</p>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
